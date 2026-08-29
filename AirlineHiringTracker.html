@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airline Hiring LiveWire</title>
+<style>
+:root{
+  --navy:#071a33;
+  --blue:#0b63ce;
+  --teal:#10b7a5;
+  --green:#12a86b;
+  --orange:#ed8b22;
+  --red:#dc4b5b;
+  --bg:#f5f7fb;
+  --card:#fff;
+  --border:#e4e9f1;
+  --muted:#6b778c;
+  --text:#172033;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+button,input,select{font:inherit}
+header{
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:-.5px;
+}
+.logo-mark{
+  width:36px;height:36px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#16c8b5,#0b63ce);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+}
+.nav button{
+  background:white;
+  color:var(--navy);
+  border:0;
+  padding:11px 17px;
+  border-radius:9px;
+  font-weight:700;
+  cursor:pointer;
+}
+.hero{
+  background:linear-gradient(135deg,#071a33 0%,#0b315c 100%);
+  color:white;
+  padding:62px 22px 72px;
+}
+.hero-inner{max-width:1200px;margin:auto}
+.eyebrow{
+  color:#53d8ca;
+  font-weight:800;
+  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:1.5px;
+}
+h1{
+  font-size:48px;
+  line-height:1.05;
+  margin:12px 0 15px;
+  max-width:700px;
+  letter-spacing:-2px;
+}
+.hero p{
+  color:#b8c8dc;
+  max-width:650px;
+  font-size:17px;
+  line-height:1.6;
+}
+.stats{
+  display:flex;
+  gap:38px;
+  margin-top:34px;
+}
+.stat strong{font-size:25px;display:block}
+.stat span{font-size:12px;color:#9fb1c8}
+.container{
+  max-width:1200px;
+  margin:-30px auto 70px;
+  padding:0 22px;
+  position:relative;
+}
+.filters{
+  background:white;
+  border:1px solid var(--border);
+  box-shadow:0 8px 25px rgba(10,31,60,.08);
+  border-radius:14px;
+  padding:17px;
+  display:grid;
+  grid-template-columns:1.3fr 1fr 1fr 1fr auto;
+  gap:10px;
+}
+select,.search{
+  width:100%;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:9px;
+  padding:11px 12px;
+  color:var(--text);
+}
+.reset{
+  border:0;
+  background:#edf2f8;
+  border-radius:9px;
+  padding:0 15px;
+  cursor:pointer;
+}
+.layout{
+  display:grid;
+  grid-template-columns:1fr 310px;
+  gap:22px;
+  margin-top:24px;
+}
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0 0 12px;
+}
+.section-title h2{font-size:20px;margin:0}
+.live{
+  color:var(--green);
+  font-size:12px;
+  font-weight:800;
+}
+.feed{display:flex;flex-direction:column;gap:10px}
+.report{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  display:grid;
+  grid-template-columns:46px 1fr auto;
+  gap:14px;
+  transition:.15s;
+}
+.report:hover{
+  transform:translateY(-1px);
+  box-shadow:0 5px 18px rgba(15,35,65,.07);
+}
+.airline-logo{
+  width:46px;height:46px;
+  background:#edf4ff;
+  color:var(--blue);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:13px;
+}
+.event{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.dot{width:7px;height:7px;border-radius:50%}
+.green .dot{background:var(--green)}
+.orange .dot{background:var(--orange)}
+.red .dot{background:var(--red)}
+.blue .dot{background:var(--blue)}
+.report h3{margin:5px 0 3px;font-size:16px}
+.meta{
+  color:var(--muted);
+  font-size:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.meta span:not(:last-child)::after{content:"•";margin-left:7px}
+.time{font-size:11px;color:#8a95a7;white-space:nowrap}
+.sidebar{display:flex;flex-direction:column;gap:14px}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+}
+.panel h3{margin:0 0 14px;font-size:15px}
+.airline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:11px 0;
+  border-bottom:1px solid #edf0f4;
+}
+.airline:last-child{border-bottom:0}
+.airline-name{font-weight:700;font-size:13px}
+.airline small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.status{
+  width:9px;height:9px;border-radius:50%;
+  display:inline-block;margin-right:6px;
+}
+.high{background:var(--green)}
+.medium{background:var(--orange)}
+.low{background:#a8b1c0}
+.submit{
+  background:linear-gradient(135deg,#0b63ce,#074b9f);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:17px;
+  width:100%;
+  cursor:pointer;
+  text-align:left;
+}
+.submit strong{display:block;font-size:15px}
+.submit span{font-size:11px;color:#c8dcf5}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(4,14,28,.65);
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.modal.open{display:flex}
+.modal-box{
+  background:white;
+  width:min(620px,100%);
+  max-height:90vh;
+  overflow:auto;
+  border-radius:16px;
+  padding:25px;
+}
+.modal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.modal-header h2{margin:0}
+.close{
+  border:0;background:#eef1f5;
+  width:35px;height:35px;
+  border-radius:50%;cursor:pointer;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+  margin-top:20px;
+}
+.field label{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  margin-bottom:5px;
+  color:#4d5a6d;
+}
+.field.full{grid-column:1/-1}
+textarea{
+  width:100%;
+  min-height:80px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px;
+  resize:vertical;
+}
+.submit-form{
+  margin-top:17px;
+  width:100%;
+  background:var(--navy);
+  color:white;
+  border:0;
+  padding:13px;
+  border-radius:9px;
+  font-weight:800;
+  cursor:pointer;
+}
+.notice{
+  margin-top:12px;
+  font-size:10px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.empty{
+  padding:45px;
+  text-align:center;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  color:var(--muted);
+}
+@media(max-width:850px){
+  .filters{grid-template-columns:1fr 1fr}
+  .reset{padding:11px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:grid;grid-template-columns:1fr 1fr}
+  h1{font-size:38px}
+}
+@media(max-width:560px){
+  .filters{grid-template-columns:1fr}
+  .sidebar{display:flex}
+  .stats{gap:20px}
+  .stat strong{font-size:21px}
+  .report{grid-template-columns:40px 1fr}
+  .time{grid-column:2}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <div class="logo-mark">✈</div>
+      PilotWire
+    </div>
+    <button onclick="openModal()">＋ Submit Report</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Airline Hiring</div>
+    <p>
+      Hiring reports from pilots.
+      Track applications, interviews, CJOs, TBNTs and class dates across the industry.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><strong id="totalReports">127</strong><span>REPORTS</span></div>
+      <div class="stat"><strong>144</strong><span>AIRLINES</span></div>
+      <div class="stat"><strong>7d</strong><span>RECENT ACTIVITY</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="filters">
+    <input class="search" id="search" placeholder="Search airline..." oninput="render()">
+
+    <select id="airlineFilter" onchange="render()">
+      <option value="">All airlines</option>
+            <option>Alaska Airlines</option>
+      <option>Allegiant Air</option>
+      <option>American Airlines</option>
+      <option>Avelo Airlines</option>
+      <option>Breeze Airways</option>
+      <option>Contour Airlines</option>
+      <option>Delta Air Lines</option>
+      <option>Frontier Airlines</option>
+      <option>Hawaiian Airlines</option>
+      <option>JetBlue</option>
+      <option>Southwest Airlines</option>
+      <option>Spirit Airlines</option>
+      <option>Sun Country Airlines</option>
+      <option>United Airlines</option>
+      <option>Air Canada</option>
+      <option>Air Canada Express</option>
+      <option>Air Transat</option>
+      <option>Air North</option>
+      <option>Air Inuit</option>
+      <option>Calm Air</option>
+      <option>Canadian North</option>
+      <option>PAL Airlines</option>
+      <option>Porter Airlines</option>
+      <option>Flair Airlines</option>
+      <option>WestJet</option>
+      <option>Aeromexico</option>
+      <option>Volaris</option>
+      <option>Viva Aerobus</option>
+      <option>Air Caraibes</option>
+      <option>Air Saint-Pierre</option>
+      <option>Cape Air</option>
+      <option>CommuteAir</option>
+      <option>Denver Air Connection</option>
+      <option>Envoy Air</option>
+      <option>GoJet Airlines</option>
+      <option>Horizon Air</option>
+      <option>Mesa Airlines</option>
+      <option>Republic Airways</option>
+      <option>Silver Airways</option>
+      <option>SkyWest Airlines</option>
+      <option>Southern Airways Express</option>
+      <option>PSA Airlines</option>
+      <option>Piedmont Airlines</option>
+      <option>Aegean Airlines</option>
+      <option>Aer Lingus</option>
+      <option>Aeroflot</option>
+      <option>Aeroitalia</option>
+      <option>Air Baltic</option>
+      <option>Air Dolomiti</option>
+      <option>Air Europa</option>
+      <option>Air France</option>
+      <option>Air Serbia</option>
+      <option>Air Malta</option>
+      <option>Air Montenegro</option>
+      <option>Air Nostrum</option>
+      <option>Air Portugal</option>
+      <option>Austrian Airlines</option>
+      <option>Brussels Airlines</option>
+      <option>British Airways</option>
+      <option>Croatia Airlines</option>
+      <option>Cyprus Airways</option>
+      <option>Czech Airlines</option>
+      <option>Finnair</option>
+      <option>Iberia</option>
+      <option>Icelandair</option>
+      <option>ITA Airways</option>
+      <option>KLM</option>
+      <option>LOT Polish Airlines</option>
+      <option>Lufthansa</option>
+      <option>Luxair</option>
+      <option>Norwegian Air Shuttle</option>
+      <option>SAS Scandinavian Airlines</option>
+      <option>Swiss International Air Lines</option>
+      <option>TAP Air Portugal</option>
+      <option>TAROM</option>
+      <option>Turkish Airlines</option>
+      <option>Ukraine International Airlines</option>
+      <option>Widerøe</option>
+      <option>easyJet</option>
+      <option>Eurowings</option>
+      <option>Jet2.com</option>
+      <option>Ryanair</option>
+      <option>Wizz Air</option>
+      <option>Vueling</option>
+      <option>Volotea</option>
+      <option>Transavia</option>
+      <option>TUI Airways</option>
+      <option>TUI fly Belgium</option>
+      <option>TUI fly Deutschland</option>
+      <option>TUI fly Netherlands</option>
+      <option>TUI fly Nordic</option>
+      <option>Condor</option>
+      <option>Discover Airlines</option>
+      <option>Corendon Airlines</option>
+      <option>Corendon Dutch Airlines</option>
+      <option>Pegasus Airlines</option>
+      <option>SunExpress</option>
+      <option>Smartwings</option>
+      <option>Freebird Airlines</option>
+      <option>Norwegian Air Sweden</option>
+      <option>Buzz</option>
+      <option>Malta Air</option>
+      <option>Lauda Europe</option>
+      <option>LEVEL</option>
+      <option>PLAY</option>
+      <option>Loganair</option>
+      <option>Eastern Airways</option>
+      <option>Aurigny</option>
+      <option>Blue Islands</option>
+      <option>Titan Airways</option>
+      <option>Jettime</option>
+      <option>DAT Danish Air Transport</option>
+      <option>Enter Air</option>
+      <option>HiSky</option>
+      <option>Dan Air</option>
+      <option>Animawings</option>
+      <option>Sky Express</option>
+      <option>Olympic Air</option>
+      <option>Air Corsica</option>
+      <option>Binter Canarias</option>
+      <option>Canaryfly</option>
+      <option>Iberia Express</option>
+      <option>Iberia Regional</option>
+      <option>Bulgaria Air</option>
+      <option>Estonian Air</option>
+      <option>FlyArystan</option>
+      <option>Georgian Airways</option>
+      <option>Helvetic Airways</option>
+      <option>Chair Airlines</option>
+      <option>Edelweiss Air</option>
+      <option>Atlantic Airways</option>
+      <option>Braathens Regional Airways</option>
+      <option>DAT LT</option>
+      <option>Moldavian Airlines</option>
+      <option>Montenegro Airlines</option>
+      <option>Nordica</option>
+      <option>People's Viennaline</option>
+      <option>Ryanair UK</option>
+      <option>SATA Air Açores</option>
+      <option>SATA International - Azores Airlines</option>
+      <option>Swiss Global Air Lines</option>
+      <option>TUS Airways</option>
+      <option>Wizz Air Malta</option>
+      <option>Wizz Air UK</option>
+    </select>
+
+    <select id="eventFilter" onchange="render()">
+      <option value="">All events</option>
+      <option>Interview Invite</option>
+      <option>Assessment Completed</option>
+      <option>AON Received</option>
+      <option>Interview Completed</option>
+      <option>CJO</option>
+      <option>Application Reviewed</option>
+      <option>TBNT</option>
+      <option>Class Date</option>
+      <option>Application Submitted</option>
+    </select>
+
+    <select id="positionFilter" onchange="render()">
+      <option value="">All positions</option>
+      <option>First Officer</option>
+      <option>Captain</option>
+    </select>
+
+    <button class="reset" onclick="resetFilters()">Reset</button>
+  </div>
+
+  <div class="layout">
+
+    <section>
+      <div class="section-title">
+        <h2>LiveWire</h2>
+        <span class="live">● LIVE FEED</span>
+      </div>
+
+      <div class="feed" id="feed"></div>
+    </section>
+
+      <button class="submit" onclick="openModal()">
+        <strong>Have a hiring update?</strong>
+        <span>Share it anonymously with the pilot community →</span>
+      </button>
+
+      <div class="panel">
+        <h3>Popular reports</h3>
+        <div class="meta" style="line-height:2">
+          <span>Interview invites</span>
+          <span>CJOs</span>
+          <span>TBNTs</span>
+          <span>Class dates</span>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h2>Submit a hiring report</h2>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+
+    <p style="color:#6b778c;font-size:13px">
+      Reports are anonymous. Please don't submit personally identifying information.
+    </p>
+
+    <form onsubmit="addReport(event)">
+      <div class="form-grid">
+
+        <div class="field">
+          <label>AIRLINE</label>
+          <select id="fAirline" required>
+            <option value="">Select airline</option>
+                  <option>Alaska Airlines</option>
+      <option>Allegiant Air</option>
+      <option>American Airlines</option>
+      <option>Avelo Airlines</option>
+      <option>Breeze Airways</option>
+      <option>Contour Airlines</option>
+      <option>Delta Air Lines</option>
+      <option>Frontier Airlines</option>
+      <option>Hawaiian Airlines</option>
+      <option>JetBlue</option>
+      <option>Southwest Airlines</option>
+      <option>Spirit Airlines</option>
+      <option>Sun Country Airlines</option>
+      <option>United Airlines</option>
+      <option>Air Canada</option>
+      <option>Air Canada Express</option>
+      <option>Air Transat</option>
+      <option>Air North</option>
+      <option>Air Inuit</option>
+      <option>Calm Air</option>
+      <option>Canadian North</option>
+      <option>PAL Airlines</option>
+      <option>Porter Airlines</option>
+      <option>Flair Airlines</option>
+      <option>WestJet</option>
+      <option>Aeromexico</option>
+      <option>Volaris</option>
+      <option>Viva Aerobus</option>
+      <option>Air Caraibes</option>
+      <option>Air Saint-Pierre</option>
+      <option>Cape Air</option>
+      <option>CommuteAir</option>
+      <option>Denver Air Connection</option>
+      <option>Envoy Air</option>
+      <option>GoJet Airlines</option>
+      <option>Horizon Air</option>
+      <option>Mesa Airlines</option>
+      <option>Republic Airways</option>
+      <option>Silver Airways</option>
+      <option>SkyWest Airlines</option>
+      <option>Southern Airways Express</option>
+      <option>PSA Airlines</option>
+      <option>Piedmont Airlines</option>
+      <option>Aegean Airlines</option>
+      <option>Aer Lingus</option>
+      <option>Aeroflot</option>
+      <option>Aeroitalia</option>
+      <option>Air Baltic</option>
+      <option>Air Dolomiti</option>
+      <option>Air Europa</option>
+      <option>Air France</option>
+      <option>Air Serbia</option>
+      <option>Air Malta</option>
+      <option>Air Montenegro</option>
+      <option>Air Nostrum</option>
+      <option>Air Portugal</option>
+      <option>Austrian Airlines</option>
+      <option>Brussels Airlines</option>
+      <option>British Airways</option>
+      <option>Croatia Airlines</option>
+      <option>Cyprus Airways</option>
+      <option>Czech Airlines</option>
+      <option>Finnair</option>
+      <option>Iberia</option>
+      <option>Icelandair</option>
+      <option>ITA Airways</option>
+      <option>KLM</option>
+      <option>LOT Polish Airlines</option>
+      <option>Lufthansa</option>
+      <option>Luxair</option>
+      <option>Norwegian Air Shuttle</option>
+      <option>SAS Scandinavian Airlines</option>
+      <option>Swiss International Air Lines</option>
+      <option>TAP Air Portugal</option>
+      <option>TAROM</option>
+      <option>Turkish Airlines</option>
+      <option>Ukraine International Airlines</option>
+      <option>Widerøe</option>
+      <option>easyJet</option>
+      <option>Eurowings</option>
+      <option>Jet2.com</option>
+      <option>Ryanair</option>
+      <option>Wizz Air</option>
+      <option>Vueling</option>
+      <option>Volotea</option>
+      <option>Transavia</option>
+      <option>TUI Airways</option>
+      <option>TUI fly Belgium</option>
+      <option>TUI fly Deutschland</option>
+      <option>TUI fly Netherlands</option>
+      <option>TUI fly Nordic</option>
+      <option>Condor</option>
+      <option>Discover Airlines</option>
+      <option>Corendon Airlines</option>
+      <option>Corendon Dutch Airlines</option>
+      <option>Pegasus Airlines</option>
+      <option>SunExpress</option>
+      <option>Smartwings</option>
+      <option>Freebird Airlines</option>
+      <option>Norwegian Air Sweden</option>
+      <option>Buzz</option>
+      <option>Malta Air</option>
+      <option>Lauda Europe</option>
+      <option>LEVEL</option>
+      <option>PLAY</option>
+      <option>Loganair</option>
+      <option>Eastern Airways</option>
+      <option>Aurigny</option>
+      <option>Blue Islands</option>
+      <option>Titan Airways</option>
+      <option>Jettime</option>
+      <option>DAT Danish Air Transport</option>
+      <option>Enter Air</option>
+      <option>HiSky</option>
+      <option>Dan Air</option>
+      <option>Animawings</option>
+      <option>Sky Express</option>
+      <option>Olympic Air</option>
+      <option>Air Corsica</option>
+      <option>Binter Canarias</option>
+      <option>Canaryfly</option>
+      <option>Iberia Express</option>
+      <option>Iberia Regional</option>
+      <option>Bulgaria Air</option>
+      <option>Estonian Air</option>
+      <option>FlyArystan</option>
+      <option>Georgian Airways</option>
+      <option>Helvetic Airways</option>
+      <option>Chair Airlines</option>
+      <option>Edelweiss Air</option>
+      <option>Atlantic Airways</option>
+      <option>Braathens Regional Airways</option>
+      <option>DAT LT</option>
+      <option>Moldavian Airlines</option>
+      <option>Montenegro Airlines</option>
+      <option>Nordica</option>
+      <option>People's Viennaline</option>
+      <option>Ryanair UK</option>
+      <option>SATA Air Açores</option>
+      <option>SATA International - Azores Airlines</option>
+      <option>Swiss Global Air Lines</option>
+      <option>TUS Airways</option>
+      <option>Wizz Air Malta</option>
+      <option>Wizz Air UK</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>POSITION</label>
+          <select id="fPosition" required>
+            <option value="">Select position</option>
+            <option>First Officer</option>
+            <option>Captain</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>HIRING EVENT</label>
+          <select id="fEvent" required>
+            <option value="">Select event</option>
+            <option>Application Submitted</option>
+            <option>Application Reviewed</option>
+      <option>AON Received</option>
+            <option>Interview Invite</option>
+            <option>CJO</option>
+            <option>TBNT</option>
+            <option>Class Date</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>TOTAL TIME</label>
+          <input class="search" id="fTT" type="number" placeholder="e.g. 1650">
+        </div>
+
+        <div class="field">
+          <label>TPIC</label>
+          <input class="search" id="fTPIC" type="number" placeholder="e.g. 900">
+        </div>
+
+        <div class="field">
+          <label>MIL</label>
+          <select class="search" id="fMIL">
+            <option value="">Select</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>CONFERENCES ATTENDED</label>
+          <input class="search" id="fConferences" type="number" min="0" placeholder="e.g. 2">
+        </div>
+
+        <div class="field">
+          <label>INTERNAL RECS</label>
+          <input class="search" id="fInternalRecs" type="number" min="0" placeholder="e.g. 1">
+        </div>
+
+        <div class="field">
+          <label>EXTERNAL RECS</label>
+          <input class="search" id="fExternalRecs" type="number" min="0" placeholder="e.g. 2">
+        </div>
+
+        <div class="field">
+          <label>APPLICATION DATE</label>
+          <input class="search" id="fApplied" type="date">
+        </div>
+
+        <div class="field">
+          <label>REPORT DATE</label>
+          <input class="search" id="fDate" type="date">
+        </div>
+
+        <div class="field full">
+          <label>OPTIONAL COMMENT</label>
+          <textarea id="fComment" placeholder="Anything useful for other pilots?"></textarea>
+        </div>
+
+      </div>
+
+      <button class="submit-form">Submit anonymously</button>
+
+      <div class="notice">
+        PilotWire is a crowdsourced tracker. Reports are self-reported and should
+        not be interpreted as official airline hiring information.
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<script>
+const reports = [
+  
+];
+
+function render(){
+  const search=document.getElementById("search").value.toLowerCase();
+  const airline=document.getElementById("airlineFilter").value;
+  const event=document.getElementById("eventFilter").value;
+  const position=document.getElementById("positionFilter").value;
+
+  const filtered=reports.filter(r=>{
+    return (
+      (!search || r.airline.toLowerCase().includes(search)) &&
+      (!airline || r.airline===airline) &&
+      (!event || r.event===event) &&
+      (!position || r.position===position)
+    );
+  });
+
+  const feed=document.getElementById("feed");
+
+  if(!filtered.length){
+    feed.innerHTML='<div class="empty">No reports match your filters.</div>';
+    return;
+  }
+
+  feed.innerHTML=filtered.map(r=>`
+    <article class="report">
+      <div class="airline-logo">${r.abbr}</div>
+      <div>
+        <div class="event ${r.color}">
+          <span class="dot"></span>${r.event}
+        </div>
+        <h3>${r.airline}</h3>
+        <div class="meta">
+          <span>${r.position}</span>
+          <span>${r.tt}</span>
+          <span>${r.tpic}</span>
+          ${r.conferences ? `<span>${r.conferences}</span>` : ""}
+          ${r.internalRecs ? `<span>${r.internalRecs}</span>` : ""}
+          ${r.externalRecs ? `<span>${r.externalRecs}</span>` : ""}
+        </div>
+      </div>
+      <div class="time">${r.date}</div>
+    </article>
+  `).join("");
+}
+
+function resetFilters(){
+  document.getElementById("search").value="";
+  document.getElementById("airlineFilter").value="";
+  document.getElementById("eventFilter").value="";
+  document.getElementById("positionFilter").value="";
+  render();
+}
+
+function openModal(){
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("open");
+}
+
+function addReport(e){
+  e.preventDefault();
+
+  const airline=document.getElementById("fAirline").value;
+  const position=document.getElementById("fPosition").value;
+  const event=document.getElementById("fEvent").value;
+  const tt=document.getElementById("fTT").value;
+  const tpic=document.getElementById("fTPIC").value;
+  const mil=document.getElementById("fMIL").value;
+  const conferences=document.getElementById("fConferences").value;
+  const internalRecs=document.getElementById("fInternalRecs").value;
+  const externalRecs=document.getElementById("fExternalRecs").value;
+
+  const abbreviations={
+    "Delta Air Lines":"DL",
+    "United Airlines":"UA",
+    "American Airlines":"AA",
+    "Southwest Airlines":"WN",
+    "Alaska Airlines":"AS",
+    "JetBlue":"B6",
+    "Frontier":"F9"
+  };
+
+  let color="blue";
+  if(event==="Interview Invite" || event==="AON Received" || event==="Interview Completed" || event==="CJO" || event==="Class Date") color="green";
+  if(event==="TBNT") color="red";
+
+  reports.unshift({
+    airline,
+    abbr:abbreviations[airline] || airline.substring(0,2).toUpperCase(),
+    position,
+    event,
+    tt:tt ? `${tt} TT` : "TT not reported",
+    tpic:tpic ? `${tpic} TPIC` : "TPIC not reported",
+    mil:mil || "MIL not reported",
+    conferences:conferences ? `${conferences} conferences` : "Conferences not reported",
+    internalRecs:internalRecs ? `${internalRecs} internal recs` : "Internal recs not reported",
+    externalRecs:externalRecs ? `${externalRecs} external recs` : "External recs not reported",
+    date:"Just now",
+    color
+  });
+
+  document.getElementById("totalReports").textContent =
+    127 + (reports.length - 8);
+
+  e.target.reset();
+  closeModal();
+  render();
+  window.scrollTo({top:500,behavior:"smooth"});
+}
+
+document.getElementById("modal").addEventListener("click",e=>{
+  if(e.target.id==="modal") closeModal();
+});
+
+render();
+</script>
+
+</body>
+</html>
